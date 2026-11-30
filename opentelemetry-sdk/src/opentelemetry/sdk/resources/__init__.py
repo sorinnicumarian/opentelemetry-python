@@ -44,7 +44,7 @@ to the exporter, which can send on this information as it sees fit.
     }
 
 Note that the OpenTelemetry project documents certain `"standard attributes"
-<https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/resource/semantic_conventions/README.md>`_
+<https://github.com/open-telemetry/semantic-conventions/blob/main/docs/resource/README.md>`_
 that have prescribed semantic meanings, for example ``service.name`` in the
 above example.
 """

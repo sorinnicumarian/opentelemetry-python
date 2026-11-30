@@ -89,6 +89,6 @@ class Mapping(ABC):
     def scale(self) -> int:
         """
         Returns the parameter that controls the resolution of this mapping.
-        See: https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/metrics/datamodel.md#exponential-scale
+        See: https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/metrics/data-model.md#exponential-scale
         """
         return self._scale

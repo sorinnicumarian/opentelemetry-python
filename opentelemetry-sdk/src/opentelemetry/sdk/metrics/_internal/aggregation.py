@@ -598,7 +598,7 @@ class _ExponentialBucketHistogramAggregation(_Aggregation[HistogramPoint]):
         # This is the default maximum number of buckets per positive or
         # negative number range.  The value 160 is specified by OpenTelemetry.
         # See the derivation here:
-        # https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/metrics/sdk.md#exponential-bucket-histogram-aggregation)
+        # https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/metrics/sdk.md#base2-exponential-bucket-histogram-aggregation
         max_size: int = 160,
         max_scale: int = 20,
         record_min_max: bool = True,
