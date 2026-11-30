@@ -232,6 +232,27 @@ class TestV1JsonEncoder(CommonEncoderTestCases.CommonJsonEncoderTest):
             JsonV1Encoder(max_tag_value_length).serialize([otel_span], NodeEndpoint()),
         )
 
+    def test_encode_max_tag_length_none(self):
+        # ZipkinExporter passes max_tag_value_length=None unless set
+        otel_span = trace._Span(
+            name=TEST_SERVICE_NAME,
+            context=trace_api.SpanContext(
+                0x0E0C63257DE34C926F9EFCD03927272E,
+                0x04BF92DEEFC58C92,
+                is_remote=False,
+            ),
+            resource=trace.Resource({}),
+            attributes={"key_string": "v" * 300},
+        )
+        otel_span.start()
+        otel_span.end()
+
+        annotations = JsonV1Encoder(None)._encode_span(otel_span, {"serviceName": TEST_SERVICE_NAME})[
+            "binaryAnnotations"
+        ]
+        annotations = {annotation["key"]: annotation["value"] for annotation in annotations}
+        self.assertEqual("v" * 300, annotations["key_string"])
+
     def test_dropped_span_attributes(self):
         otel_span = get_span_with_dropped_attributes_events_links()
         annotations = JsonV1Encoder()._encode_span(otel_span, "test")["binaryAnnotations"]
