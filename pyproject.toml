@@ -156,6 +156,7 @@ include = [
   "exporter/opentelemetry-exporter-otlp-common",
   "codegen/opentelemetry-codegen-json",
   "propagator/opentelemetry-propagator-jaeger",
+  "propagator/opentelemetry-propagator-b3",
 ]
 
 exclude = [
@@ -178,6 +179,8 @@ exclude = [
   "exporter/opentelemetry-exporter-otlp-common/tests",
   "exporter/opentelemetry-exporter-otlp-json-common/benchmarks",
   "propagator/opentelemetry-propagator-jaeger/tests",
+  "propagator/opentelemetry-propagator-b3/tests",
+  "propagator/opentelemetry-propagator-b3/benchmarks",
 ]
 
 # When packages are correct typed add them to the strict list

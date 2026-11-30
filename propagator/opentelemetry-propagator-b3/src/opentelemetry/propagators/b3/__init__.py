@@ -39,7 +39,7 @@ class B3MultiFormat(TextMapPropagator):
         self,
         carrier: CarrierT,
         context: Context | None = None,
-        getter: Getter = default_getter,
+        getter: Getter[CarrierT] = default_getter,
     ) -> Context:
         if context is None:
             context = Context()
@@ -106,7 +106,7 @@ class B3MultiFormat(TextMapPropagator):
         self,
         carrier: CarrierT,
         context: Context | None = None,
-        setter: Setter = default_setter,
+        setter: Setter[CarrierT] = default_setter,
     ) -> None:
         span = trace.get_current_span(context=context)
 
@@ -143,7 +143,7 @@ class B3SingleFormat(B3MultiFormat):
         self,
         carrier: CarrierT,
         context: Context | None = None,
-        setter: Setter = default_setter,
+        setter: Setter[CarrierT] = default_setter,
     ) -> None:
         span = trace.get_current_span(context=context)
 
@@ -175,8 +175,8 @@ class B3Format(B3MultiFormat):
 
 
 def _extract_first_element(
-    items: collections.abc.Iterable[CarrierT],
-) -> CarrierT | None:
+    items: collections.abc.Iterable[str] | None,
+) -> str | None:
     if items is None:
         return None
     return next(iter(items), None)
